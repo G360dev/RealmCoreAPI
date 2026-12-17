@@ -238,6 +238,10 @@ public interface Realm {
      * permission, such as {@code BLOCK_BREAK} or {@code INTERACT}. This is not
      * a Bukkit permission node.
      *
+     * <p>The role is resolved like {@link #getRole(UUID)}. In RealmCore 1.9.00 an
+     * offline player resolves as a visitor, even if they are the owner or a
+     * resident.</p>
+     *
      * @param playerUUID UUID of the player to check
      * @param permission role permission name
      * @return {@code true} if the role grants the permission; compatibility
