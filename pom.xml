@@ -7,7 +7,7 @@
 
     <groupId>com.github.SergiJuan</groupId>
     <artifactId>RealmCoreAPI</artifactId>
-    <version>1.8.00</version>
+    <version>1.9.00</version>
     <packaging>jar</packaging>
 
     <properties>
