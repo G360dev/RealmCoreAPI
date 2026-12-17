@@ -12,3 +12,5 @@
 
 # Maven build output
 /target/
+.idea/
+*.iml
