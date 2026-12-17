@@ -5,6 +5,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
@@ -20,7 +21,7 @@ import java.util.Optional;
  * {@link RealmCoreAPI} for storage-backed reads and realm-bank mutations.
  *
  * @author G360 Development Team
- * @version 1.8.00
+ * @version 1.9.00
  */
 public interface Realm {
     /**
@@ -198,6 +199,53 @@ public interface Realm {
      */
     default boolean isLoaded() {
         return getWorld() != null;
+    }
+
+    /**
+     * Returns a snapshot of the players currently inside this realm's loaded
+     * worlds, as exposed by {@link #getWorld()} and {@link #getNetherWorld()}.
+     * Must be called with normal Bukkit thread affinity.
+     *
+     * @return an immutable snapshot of the players inside; empty when no realm
+     *         world is loaded
+     * @since 1.9.00
+     */
+    default List<Player> getPlayersInside() {
+        List<Player> players = new ArrayList<>();
+        World world = getWorld();
+        if (world != null) players.addAll(world.getPlayers());
+        World nether = getNetherWorld();
+        if (nether != null && !nether.equals(world)) players.addAll(nether.getPlayers());
+        return List.copyOf(players);
+    }
+
+    /**
+     * Checks whether the given player has an active vote for this realm.
+     * This may be a synchronous storage read.
+     *
+     * @param voterName name of the voter to check; {@code null} or blank has
+     *                  never voted
+     * @return {@code true} if the vote exists; compatibility implementations
+     *         return {@code false}
+     * @since 1.9.00
+     */
+    default boolean hasVoted(String voterName) {
+        return false;
+    }
+
+    /**
+     * Checks whether the player's role in this realm grants a realm role
+     * permission, such as {@code BLOCK_BREAK} or {@code INTERACT}. This is not
+     * a Bukkit permission node.
+     *
+     * @param playerUUID UUID of the player to check
+     * @param permission role permission name
+     * @return {@code true} if the role grants the permission; compatibility
+     *         implementations deny by returning {@code false}
+     * @since 1.9.00
+     */
+    default boolean hasPermission(UUID playerUUID, String permission) {
+        return false;
     }
 
     /**
