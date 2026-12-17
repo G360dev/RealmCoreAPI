@@ -12,7 +12,7 @@ import java.util.Objects;
  * Fired after a realm owner successfully changes that realm's spawn point.
  *
  * @author G360 Development Team
- * @version 1.8.00
+ * @version 1.9.00
  */
 public final class RealmSpawnChangeEvent extends Event {
     private static final HandlerList HANDLERS = new HandlerList();

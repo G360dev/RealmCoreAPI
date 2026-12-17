@@ -17,7 +17,7 @@ import java.util.Objects;
  * same realm world, so an integration cannot redirect a realm spawn elsewhere.</p>
  *
  * @author G360 Development Team
- * @version 1.8.00
+ * @version 1.9.00
  */
 public final class PreRealmSpawnChangeEvent extends Event implements Cancellable {
     private static final HandlerList HANDLERS = new HandlerList();
